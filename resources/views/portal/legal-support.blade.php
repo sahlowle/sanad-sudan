@@ -5,13 +5,21 @@
 @section('breadcrumb', __('ui.home') . ' / ' . __('ui.legal_support'))
 
 @section('content')
-    <section class="rounded-lg bg-white p-6 shadow-sm ring-1 ring-slate-200">
-        <h2 class="text-xl font-black text-primary-800">{{ __('ui.legal_title') }}</h2>
+    <section class="portal-surface p-6">
+        <div>
+            <p class="portal-section-kicker">{{ __('ui.legal_support') }}</p>
+            <h2 class="portal-section-title">{{ __('ui.legal_title') }}</h2>
+        </div>
+
         <div class="mt-5 grid gap-4 md:grid-cols-3">
-            @foreach ([__('ui.under_review'), __('ui.approved'), __('ui.draft')] as $status)
-                <article class="rounded-md border border-slate-200 bg-slate-50 p-4">
+            @foreach ([
+                ['status' => __('ui.under_review'), 'tone' => 'bg-amber-50 text-amber-800'],
+                ['status' => __('ui.approved'), 'tone' => 'bg-emerald-50 text-emerald-800'],
+                ['status' => __('ui.draft'), 'tone' => 'bg-slate-100 text-slate-700'],
+            ] as $item)
+                <article class="rounded-lg border border-slate-200 bg-slate-50/70 p-4">
                     <p class="text-sm font-black text-slate-500">{{ __('ui.status') }}</p>
-                    <p class="mt-2 text-lg font-black text-slate-950">{{ $status }}</p>
+                    <span class="portal-pill mt-3 {{ $item['tone'] }}">{{ $item['status'] }}</span>
                 </article>
             @endforeach
         </div>

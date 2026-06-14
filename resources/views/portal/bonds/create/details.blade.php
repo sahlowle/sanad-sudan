@@ -8,9 +8,12 @@
     <section class="mx-auto max-w-6xl">
         @include('portal.bonds.create.partials.steps', ['current' => 2])
 
-        <div class="rounded-lg bg-white shadow-sm ring-1 ring-slate-200">
+        <div class="portal-surface">
             <div class="p-5">
-                <h2 class="text-xl font-black text-primary-800">{{ __('ui.bond_information') }}</h2>
+                <div>
+                    <p class="portal-section-kicker">{{ __('ui.create_bond') }}</p>
+                    <h2 class="portal-section-title">{{ __('ui.bond_information') }}</h2>
+                </div>
                 <div class="mt-6 grid gap-5 lg:grid-cols-2">
                     @foreach ([
                         __('ui.issue_country') => __('ui.saudi_arabia'),
@@ -25,20 +28,20 @@
                         __('ui.hijri_due') => '1447/10/26',
                     ] as $label => $value)
                         <label class="block">
-                            <span class="text-sm font-black text-slate-700">{{ $label }}</span>
-                            <input value="{{ $value }}" class="mt-2 w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-slate-700 outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-100">
+                            <span class="portal-label">{{ $label }}</span>
+                            <input value="{{ $value }}" class="portal-field">
                         </label>
                     @endforeach
                     <label class="block lg:col-span-2">
-                        <span class="text-sm font-black text-slate-700">{{ __('ui.reason') }}</span>
-                        <input placeholder="{{ __('ui.reason') }}" class="mt-2 w-full rounded-md border border-slate-300 bg-white px-4 py-3 text-slate-700 outline-none focus:border-primary-500 focus:ring-4 focus:ring-primary-100">
+                        <span class="portal-label">{{ __('ui.reason') }}</span>
+                        <input placeholder="{{ __('ui.reason') }}" class="portal-field">
                     </label>
                 </div>
             </div>
 
             <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 p-5">
-                <a href="{{ route('bonds.create.type') }}" class="rounded-md border border-slate-200 px-5 py-3 text-sm font-black text-slate-700 transition hover:bg-slate-50">{{ __('ui.previous') }}</a>
-                <a href="{{ route('bonds.create.issuer') }}" class="rounded-md bg-primary-700 px-5 py-3 text-sm font-black text-white transition hover:bg-primary-800">{{ __('ui.next') }}</a>
+                <a href="{{ route('bonds.create.type') }}" class="portal-btn-secondary">{{ __('ui.previous') }}</a>
+                <a href="{{ route('bonds.create.issuer') }}" class="portal-btn-primary">{{ __('ui.next') }}</a>
             </div>
         </div>
     </section>
