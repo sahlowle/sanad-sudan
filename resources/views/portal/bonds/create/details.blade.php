@@ -8,7 +8,8 @@
     <section class="mx-auto max-w-6xl">
         @include('portal.bonds.create.partials.steps', ['current' => 2])
 
-        <div class="portal-surface">
+        <form method="POST" action="{{ route('bonds.create.details.store') }}" class="portal-surface">
+            @csrf
             <div class="p-5">
                 <div>
                     <p class="portal-section-kicker">{{ __('ui.create_bond') }}</p>
@@ -16,33 +17,33 @@
                 </div>
                 <div class="mt-6 grid gap-5 lg:grid-cols-2">
                     @foreach ([
-                        __('ui.issue_country') => __('ui.saudi_arabia'),
-                        __('ui.payment_country') => __('ui.saudi_arabia'),
-                        __('ui.issue_city') => __('ui.select_from_list'),
-                        __('ui.payment_city') => __('ui.select_from_list'),
-                        __('ui.approval_period') => __('ui.select_from_list'),
-                        __('ui.currency') => __('ui.sar'),
-                        __('ui.bond_value') => '1',
-                        __('ui.due_type') => __('ui.fixed_date'),
-                        __('ui.gregorian_due') => '2026-04-14',
-                        __('ui.hijri_due') => '1447/10/26',
-                    ] as $label => $value)
+                        ['label' => __('ui.issue_country'), 'name' => 'issue_country', 'value' => $wizard['details']['issue_country']],
+                        ['label' => __('ui.payment_country'), 'name' => 'payment_country', 'value' => $wizard['details']['payment_country']],
+                        ['label' => __('ui.issue_city'), 'name' => 'issue_city', 'value' => $wizard['details']['issue_city']],
+                        ['label' => __('ui.payment_city'), 'name' => 'payment_city', 'value' => $wizard['details']['payment_city']],
+                        ['label' => __('ui.approval_period'), 'name' => 'approval_period_days', 'value' => $wizard['details']['approval_period_days']],
+                        ['label' => __('ui.currency'), 'name' => 'currency', 'value' => $wizard['details']['currency']],
+                        ['label' => __('ui.bond_value'), 'name' => 'value', 'value' => $wizard['details']['value']],
+                        ['label' => __('ui.due_type'), 'name' => 'due_type', 'value' => $wizard['details']['due_type']],
+                        ['label' => __('ui.gregorian_due'), 'name' => 'gregorian_due_date', 'value' => $wizard['details']['gregorian_due_date']],
+                        ['label' => __('ui.hijri_due'), 'name' => 'hijri_due_date', 'value' => $wizard['details']['hijri_due_date']],
+                    ] as $field)
                         <label class="block">
-                            <span class="portal-label">{{ $label }}</span>
-                            <input value="{{ $value }}" class="portal-field">
+                            <span class="portal-label">{{ $field['label'] }}</span>
+                            <input name="{{ $field['name'] }}" value="{{ old($field['name'], $field['value']) }}" class="portal-field">
                         </label>
                     @endforeach
                     <label class="block lg:col-span-2">
                         <span class="portal-label">{{ __('ui.reason') }}</span>
-                        <input placeholder="{{ __('ui.reason') }}" class="portal-field">
+                        <input name="reason" value="{{ old('reason', $wizard['details']['reason']) }}" placeholder="{{ __('ui.reason') }}" class="portal-field">
                     </label>
                 </div>
             </div>
 
             <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 p-5">
                 <a href="{{ route('bonds.create.type') }}" class="portal-btn-secondary">{{ __('ui.previous') }}</a>
-                <a href="{{ route('bonds.create.issuer') }}" class="portal-btn-primary">{{ __('ui.next') }}</a>
+                <button class="portal-btn-primary">{{ __('ui.next') }}</button>
             </div>
-        </div>
+        </form>
     </section>
 @endsection

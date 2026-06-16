@@ -6,24 +6,25 @@
 
 @section('content')
     <section class="mx-auto max-w-6xl">
-        @include('portal.bonds.create.partials.steps', ['current' => 5])
+        @include('portal.bonds.create.partials.steps', ['current' => 4])
 
-        <div class="portal-surface p-5">
+        <form method="POST" action="{{ route('bonds.create.store') }}" class="portal-surface p-5">
+            @csrf
             <div>
                 <p class="portal-section-kicker">{{ __('ui.create_bond') }}</p>
                 <h2 class="portal-section-title">{{ __('ui.review') }}</h2>
             </div>
             <div class="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                 @foreach ([
-                    __('ui.bond_type') => __('ui.individual'),
-                    __('ui.bond_value') => '1 ' . __('ui.sar'),
-                    __('ui.issue_country') => __('ui.saudi_arabia'),
-                    __('ui.payment_country') => __('ui.saudi_arabia'),
-                    __('ui.gregorian_due') => '2026-04-14',
-                    __('ui.issuer_name') => __('ui.issuer_name_hint'),
-                    __('ui.national_id') => '2611524188',
-                    __('ui.mobile') => '051234xxxx',
-                    __('ui.status') => __('ui.draft'),
+                    __('ui.bond_type') => __("ui.{$wizard['type']}"),
+                    __('ui.bond_value') => number_format((float) $wizard['details']['value'], 2) . ' ' . __('ui.sar'),
+                    __('ui.issue_country') => $wizard['details']['issue_country'],
+                    __('ui.payment_country') => $wizard['details']['payment_country'],
+                    __('ui.gregorian_due') => $wizard['details']['gregorian_due_date'],
+                    __('ui.issuer_name') => $wizard['issuer']['issuer_name'],
+                    __('ui.national_id') => $wizard['issuer']['issuer_national_id'],
+                    __('ui.mobile') => $wizard['issuer']['issuer_phone'],
+                    __('ui.status') => __('ui.pending_approval'),
                 ] as $label => $value)
                     <div class="rounded-lg border border-slate-200 bg-slate-50/80 p-4">
                         <p class="text-xs font-black text-slate-500">{{ $label }}</p>
@@ -32,9 +33,9 @@
                 @endforeach
             </div>
             <div class="mt-6 flex flex-wrap justify-end gap-3">
-                <a href="{{ route('bonds.create.verification') }}" class="portal-btn-secondary">{{ __('ui.previous') }}</a>
-                <a href="{{ route('bonds.issued') }}" class="portal-btn-primary">{{ __('ui.save') }}</a>
+                <a href="{{ route('bonds.create.issuer') }}" class="portal-btn-secondary">{{ __('ui.previous') }}</a>
+                <button class="portal-btn-primary">{{ __('ui.save') }}</button>
             </div>
-        </div>
+        </form>
     </section>
 @endsection

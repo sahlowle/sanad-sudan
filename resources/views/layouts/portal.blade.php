@@ -17,6 +17,18 @@
                     @include('partials.portal-topbar')
 
                     <main class="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+                        @if (session('status'))
+                            <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-800">
+                                {{ session('status') }}
+                            </div>
+                        @endif
+
+                        @if ($errors->any())
+                            <div class="mb-5 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-bold text-rose-800">
+                                {{ $errors->first() }}
+                            </div>
+                        @endif
+
                         @yield('content')
                     </main>
 

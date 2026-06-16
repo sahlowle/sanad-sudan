@@ -7,9 +7,9 @@
 @section('content')
     <section class="grid gap-4 lg:grid-cols-3">
         @foreach ([
-            ['label' => __('ui.finance_title'), 'value' => '8,837.99 ' . __('ui.sar'), 'tone' => 'bg-primary-700', 'badge' => 'bg-primary-50 text-primary-800'],
-            ['label' => __('ui.deserved'), 'value' => '4,414.42 ' . __('ui.sar'), 'tone' => 'bg-emerald-600', 'badge' => 'bg-emerald-50 text-emerald-800'],
-            ['label' => __('ui.last_activity'), 'value' => '2026/04/14', 'tone' => 'bg-amber-600', 'badge' => 'bg-amber-50 text-amber-800'],
+            ['label' => __('ui.finance_title'), 'value' => number_format($total, 2) . ' ' . __('ui.sar'), 'tone' => 'bg-primary-700', 'badge' => 'bg-primary-50 text-primary-800'],
+            ['label' => __('ui.deserved'), 'value' => number_format($deserved, 2) . ' ' . __('ui.sar'), 'tone' => 'bg-emerald-600', 'badge' => 'bg-emerald-50 text-emerald-800'],
+            ['label' => __('ui.last_activity'), 'value' => $lastActivity ? $lastActivity->format('Y/m/d') : '-', 'tone' => 'bg-amber-600', 'badge' => 'bg-amber-50 text-amber-800'],
         ] as $item)
             <article class="portal-stat-card">
                 <div class="flex items-center justify-between gap-3">
