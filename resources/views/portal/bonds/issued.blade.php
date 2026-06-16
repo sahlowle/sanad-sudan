@@ -5,11 +5,11 @@
 @section('breadcrumb', __('ui.home') . ' / ' . __('ui.bonds') . ' / ' . ($isCreatedView ? __('ui.bonds_created') : __('ui.bonds_issued')))
 
 @section('content')
-    <section class="mx-auto max-w-6xl">
+    <section class="portal-page-stack">
         @include('portal.bonds.partials.tabs')
         @include('portal.bonds.partials.search')
 
-        <div class="mt-6 space-y-3">
+        <div class="mt-5 space-y-3">
             @forelse ($bonds as $bond)
                 @php
                     $counterparty = $isCreatedView ? $bond->issuer : $bond->owner;
@@ -19,16 +19,16 @@
                         default => 'bg-slate-100 text-slate-700 ring-slate-200',
                     };
                 @endphp
-                <article class="portal-surface grid gap-4 p-5 text-sm transition hover:border-primary-200 hover:shadow-md lg:grid-cols-[1.4fr_0.6fr_1fr_1fr_1fr_1fr_auto] lg:items-center">
-                    <div>
-                        <p class="font-black text-slate-900">{{ $counterparty?->name ?? __('ui.issuer') }}</p>
-                        <p class="mt-1 text-xs font-semibold text-slate-500">{{ $counterparty?->email ?? $bond->bond_number }}</p>
+                <article class="portal-surface grid gap-4 p-5 text-sm transition hover:border-primary-200 hover:shadow-md lg:grid-cols-[1.35fr_0.65fr_1fr_1fr_1fr_1fr_auto] lg:items-center">
+                    <div class="min-w-0">
+                        <p class="truncate font-black text-slate-950">{{ $counterparty?->name ?? __('ui.issuer') }}</p>
+                        <p class="mt-1 truncate text-xs font-semibold text-slate-500">{{ $counterparty?->email ?? $bond->bond_number }}</p>
                     </div>
                     <p class="font-semibold text-slate-700">{{ __("ui.{$bond->type}") }}</p>
                     <p class="font-mono text-slate-600">{{ $bond->bond_number }}</p>
                     <p class="font-semibold text-slate-700">{{ $bond->gregorian_due_date->format('Y/m/d') }}</p>
                     <p class="font-black text-primary-800">{{ number_format((float) $bond->value, 2) }} {{ __('ui.sar') }}</p>
-                    <span class="portal-pill ring-1 {{ $tone }}">{{ __("ui.{$bond->status}") }}</span>
+                    <span class="portal-pill {{ $tone }}">{{ __("ui.{$bond->status}") }}</span>
                     @if ($isCreatedView && $bond->status !== 'paid')
                         <form method="POST" action="{{ route('bonds.paid', $bond) }}">
                             @csrf
@@ -36,7 +36,11 @@
                             <button class="portal-btn-secondary px-3 py-2">{{ __('ui.mark_paid') }}</button>
                         </form>
                     @elseif ($bond->status === 'paid')
-                        <span class="grid size-10 place-items-center rounded-md border border-slate-200 bg-white text-primary-700">&check;</span>
+                        <span class="portal-icon text-primary-700">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg>
+                        </span>
                     @else
                         <span class="text-xs font-black text-slate-400">-</span>
                     @endif
@@ -52,7 +56,7 @@
 
         @if ($bonds->isNotEmpty())
             <div class="mt-8 flex justify-center gap-2">
-                <span class="grid size-9 place-items-center rounded-md bg-primary-700 font-bold text-white shadow-sm shadow-primary-900/20">1</span>
+                <span class="grid size-9 place-items-center rounded-lg bg-primary-700 font-black text-white shadow-sm shadow-primary-900/20">1</span>
             </div>
         @endif
     </section>

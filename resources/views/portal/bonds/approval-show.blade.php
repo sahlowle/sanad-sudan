@@ -28,64 +28,50 @@
         ];
     @endphp
 
-    <section class="mx-auto max-w-6xl">
+    <section class="portal-page-stack">
         @include('portal.bonds.partials.tabs')
 
-        <div class="portal-surface mt-6 overflow-hidden">
-            <div class="border-b border-slate-200 bg-slate-50 px-5 py-5">
+        <div class="portal-surface mt-5 overflow-hidden">
+            <div class="border-b border-slate-200 bg-slate-50/80 px-5 py-5">
                 <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
                         <p class="portal-section-kicker">{{ __('ui.bonds_approval') }}</p>
                         <h2 class="mt-2 text-2xl font-black text-slate-950">{{ __('ui.review') }}</h2>
-                        <p class="mt-2 font-mono text-sm font-bold text-slate-500">{{ $bond->bond_number }}</p>
+                        <p class="mt-2 font-mono text-sm font-black text-slate-500">{{ $bond->bond_number }}</p>
                     </div>
-                    <div class="rounded-lg border border-primary-100 bg-white px-5 py-4 text-start shadow-sm">
+                    <div class="rounded-lg border border-primary-100 bg-white px-5 py-4 text-start shadow-sm shadow-slate-200/70">
                         <p class="text-xs font-black uppercase text-slate-500">{{ __('ui.total') }}</p>
-                        <p class="mt-1 text-2xl font-black text-primary-800">{{ number_format((float) $bond->value, 2) }} {{ __('ui.sar') }}</p>
-                        <span class="portal-pill mt-3 inline-flex ring-1 {{ $statusTone }}">{{ __("ui.{$bond->status}") }}</span>
+                        <p class="mt-2 text-2xl font-black text-primary-800">{{ number_format((float) $bond->value, 2) }} {{ __('ui.sar') }}</p>
+                        <span class="portal-pill mt-3 {{ $statusTone }}">{{ __("ui.{$bond->status}") }}</span>
                     </div>
                 </div>
             </div>
 
             <div class="grid gap-5 p-5 lg:grid-cols-[0.8fr_1.2fr]">
                 <div class="space-y-5">
-                    <section class="rounded-lg border border-slate-200 bg-white p-5">
-                        <p class="portal-section-kicker">{{ __('ui.issuer') }}</p>
-                        <h3 class="mt-2 text-lg font-black text-slate-950">{{ $bond->owner->name }}</h3>
-                        <dl class="mt-4 space-y-3 text-sm">
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.national_id') }}</dt>
-                                <dd class="font-black text-slate-900">{{ $bond->owner->national_id }}</dd>
-                            </div>
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.mobile') }}</dt>
-                                <dd class="font-black text-slate-900">{{ $bond->owner->phone ?: '-' }}</dd>
-                            </div>
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.email') }}</dt>
-                                <dd class="break-all font-black text-slate-900">{{ $bond->owner->email }}</dd>
-                            </div>
-                        </dl>
-                    </section>
-
-                    <section class="rounded-lg border border-slate-200 bg-slate-50 p-5">
-                        <p class="portal-section-kicker">{{ __('ui.issuer_information') }}</p>
-                        <h3 class="mt-2 text-lg font-black text-slate-950">{{ $bond->issuer?->name ?? '-' }}</h3>
-                        <dl class="mt-4 space-y-3 text-sm">
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.national_id') }}</dt>
-                                <dd class="font-black text-slate-900">{{ $bond->issuer?->national_id ?? '-' }}</dd>
-                            </div>
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.mobile') }}</dt>
-                                <dd class="font-black text-slate-900">{{ $bond->issuer?->phone ?? '-' }}</dd>
-                            </div>
-                            <div class="flex justify-between gap-4">
-                                <dt class="font-bold text-slate-500">{{ __('ui.email') }}</dt>
-                                <dd class="break-all font-black text-slate-900">{{ $bond->issuer?->email ?? '-' }}</dd>
-                            </div>
-                        </dl>
-                    </section>
+                    @foreach ([
+                        ['title' => __('ui.issuer'), 'person' => $bond->owner, 'surface' => 'bg-white'],
+                        ['title' => __('ui.issuer_information'), 'person' => $bond->issuer, 'surface' => 'bg-slate-50/80'],
+                    ] as $party)
+                        <section class="rounded-lg border border-slate-200 {{ $party['surface'] }} p-5">
+                            <p class="portal-section-kicker">{{ $party['title'] }}</p>
+                            <h3 class="mt-2 text-lg font-black text-slate-950">{{ $party['person']?->name ?? '-' }}</h3>
+                            <dl class="mt-4 space-y-3 text-sm">
+                                <div class="flex justify-between gap-4">
+                                    <dt class="font-black text-slate-500">{{ __('ui.national_id') }}</dt>
+                                    <dd class="font-black text-slate-900">{{ $party['person']?->national_id ?? '-' }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-4">
+                                    <dt class="font-black text-slate-500">{{ __('ui.mobile') }}</dt>
+                                    <dd class="font-black text-slate-900">{{ $party['person']?->phone ?? '-' }}</dd>
+                                </div>
+                                <div class="flex justify-between gap-4">
+                                    <dt class="font-black text-slate-500">{{ __('ui.email') }}</dt>
+                                    <dd class="break-all font-black text-slate-900">{{ $party['person']?->email ?? '-' }}</dd>
+                                </div>
+                            </dl>
+                        </section>
+                    @endforeach
                 </div>
 
                 <div class="space-y-5">
@@ -93,9 +79,9 @@
                         <p class="portal-section-kicker">{{ __('ui.bond_information') }}</p>
                         <div class="mt-4 grid gap-3 sm:grid-cols-2">
                             @foreach ($bondDetails as $label => $value)
-                                <div class="rounded-lg border border-slate-200 bg-slate-50/80 p-4">
-                                    <p class="text-xs font-black text-slate-500">{{ $label }}</p>
-                                    <p class="mt-2 font-black text-slate-950">{{ $value }}</p>
+                                <div class="portal-data-card">
+                                    <p class="text-xs font-black uppercase text-slate-500">{{ $label }}</p>
+                                    <p class="mt-2 break-words font-black text-slate-950">{{ $value }}</p>
                                 </div>
                             @endforeach
                         </div>
@@ -110,7 +96,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4">
+            <div class="flex flex-wrap items-center justify-end gap-3 border-t border-slate-200 bg-slate-50/80 px-5 py-4">
                 <a href="{{ route('bonds.approval') }}" class="portal-btn-secondary">{{ __('ui.previous') }}</a>
                 <form method="POST" action="{{ route('bonds.approve', $bond) }}">
                     @csrf

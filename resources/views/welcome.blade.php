@@ -10,13 +10,13 @@
         @include('partials.head')
     </head>
     <body class="min-h-screen portal-frame font-sans text-slate-950 antialiased">
-        <main class="mx-auto flex min-h-screen max-w-6xl flex-col px-4 py-6 sm:px-6 lg:px-8">
-            <header class="flex items-center justify-between">
-                <a href="{{ route('login') }}" class="flex items-center gap-3">
-                    <span class="grid size-12 place-items-center rounded-lg bg-primary-700 text-lg font-black text-white shadow-sm shadow-primary-900/20">س</span>
-                    <span>
-                        <span class="block text-xl font-black text-slate-950">{{ __('ui.app_name') }}</span>
-                        <span class="block text-xs font-semibold text-primary-700">{{ __('ui.app_caption') }}</span>
+        <main class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
+            <header class="flex items-center justify-between gap-4">
+                <a href="{{ route('login') }}" class="flex min-w-0 items-center gap-3">
+                    <span class="grid size-12 place-items-center rounded-lg bg-primary-700 text-lg font-black text-white shadow-sm shadow-primary-900/20">S</span>
+                    <span class="min-w-0">
+                        <span class="block truncate text-xl font-black text-slate-950">{{ __('ui.app_name') }}</span>
+                        <span class="block truncate text-xs font-bold text-primary-700">{{ __('ui.app_caption') }}</span>
                     </span>
                 </a>
                 <a href="{{ route('locale.switch', $targetLocale) }}" class="portal-btn-secondary px-3 py-2">
@@ -40,8 +40,8 @@
                         __('ui.paid_bonds') => '1',
                         __('ui.paid_value') => '4,414',
                     ] as $label => $value)
-                        <article class="rounded-lg border border-slate-200 bg-slate-50/80 p-4">
-                            <p class="text-sm font-bold text-slate-500">{{ $label }}</p>
+                        <article class="portal-data-card">
+                            <p class="text-sm font-black text-slate-500">{{ $label }}</p>
                             <p class="mt-3 text-3xl font-black text-slate-950">{{ $value }}</p>
                         </article>
                     @endforeach
